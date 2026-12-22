@@ -92,6 +92,11 @@ class SoftFloatReference:
         sf_b = fmt.pack(b)
         return self._execute_and_collect(rm, fmt, lambda: sf_op(sf_a, sf_b))
 
+    def sqrt(self, fmt: SFFloatFormat, x: int, rm: RoundingModes) -> tuple[int, int]:
+        sf_op = getattr(softfloatpy, f"{fmt.prefix}_sqrt")
+        sf_x = fmt.pack(x)
+        return self._execute_and_collect(rm, fmt, lambda: sf_op(sf_x))
+
     def div(self, fmt: SFFloatFormat, a: int, b: int, rm: RoundingModes) -> tuple[int, int]:
         return self.op("div", fmt, a, b, rm)
 
