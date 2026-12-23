@@ -84,6 +84,9 @@ class FloatGenerator:
     def nan(self, sign: int, sig: int) -> FloatData:
         return FloatData(sign, self.max_exp, sig)
 
+    def canonical_nan(self) -> FloatData:
+        return self.qnan(0, 0)
+
     def qnan(self, sign: int, payload: int) -> FloatData:
         assert (payload & (self.sig_mask >> 1)) == payload
         return self.nan(sign, payload | (2 ** (self.params.sig_width - 2)))
